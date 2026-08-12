@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# Leftover HuggingFace Inference probe from before the switch to Groq
+test_hf.py
+
+# Regenerable data artifacts (rebuild with data_pipeline.py)
+raw_stock_data.csv
+cleaned_stock_data.csv
