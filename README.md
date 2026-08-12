@@ -34,7 +34,7 @@ Daily OHLCV for six NSE tickers, one per sector, from 2022-01-01 to 2026-07-27:
 3. If it fails, feed the error and the failed query back to the model once for a repair attempt.
 4. Second LLM call summarises the result rows in one or two sentences.
 
-**`streamlit_app.py`** — thin UI over the API. Shows the answer, with the generated SQL and raw rows behind an expander, plus a session history.
+**`streamlit_app.py`** — the UI. Calls the same functions directly rather than over HTTP, so it runs as a single process with no separate backend. Shows the answer, with the generated SQL and raw rows behind an expander, plus a session history.
 
 ## Setup
 
@@ -51,17 +51,19 @@ python data_pipeline.py && python features.py
 
 ## Running
 
-Backend first — the UI hardcodes `localhost:8000`:
-
-```bash
-python app.py
-```
-
-Then in a second terminal:
+The UI calls the query functions in-process, so this is all you need:
 
 ```bash
 streamlit run streamlit_app.py
 ```
+
+`app.py` also stands alone as a FastAPI service if you want the HTTP endpoint:
+
+```bash
+python app.py   # POST /ask on port 8000
+```
+
+Deployed on Streamlit Community Cloud, only `streamlit_app.py` runs — set `GROQ_API_KEY` in the app's secrets and nothing else is required.
 
 ## Notes
 
