@@ -12,7 +12,8 @@ load_dotenv()
 app = FastAPI(title="Financial Insight Copilot")
 
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
-engine = create_engine("sqlite:///financial_data.db")
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "financial_data.db")
+engine = create_engine(f"sqlite:///{DB_PATH}")
 
 MODEL = "llama-3.3-70b-versatile"
 
